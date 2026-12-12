@@ -507,6 +507,17 @@ a { color: inherit; text-decoration: none; }
     color: var(--ink-faint);
 }
 
+.footer-link {
+    font-size: 0.8rem;
+    color: var(--paper);
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+}
+
+.footer-link:hover {
+    color: var(--accent-2);
+}
+
 /* ------------------------------------------------------------------ */
 /* Responsive                                                          */
 /* ------------------------------------------------------------------ */
