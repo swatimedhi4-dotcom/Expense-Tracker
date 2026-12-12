@@ -18,6 +18,13 @@
                 <span class="brand-icon">◈</span>
                 <span class="brand-name">Spendly</span>
             </a>
+            <div class="nav-menu" aria-label="Main navigation">
+                <a class="nav-menu-link active" href="{{ url_for('landing') }}">Home</a>
+                <a class="nav-menu-link" href="{{ url_for('landing') }}#features">Features</a>
+                <a class="nav-menu-link" href="{{ url_for('landing') }}#about">About</a>
+                <a class="nav-menu-link" href="{{ url_for('landing') }}#tips">Tips</a>
+                <a class="nav-menu-link" href="{{ url_for('landing') }}#faq">FAQ</a>
+            </div>
             <div class="nav-links">
                 <a href="{{ url_for('login') }}">Sign in</a>
                 <a href="{{ url_for('register') }}" class="nav-cta">Get started</a>

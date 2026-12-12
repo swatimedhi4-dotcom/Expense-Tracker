@@ -6,7 +6,7 @@
 
 <section class="hero">
     <div class="hero-inner">
-        <div class="hero-badge">Personal Finance Tracker</div>
+        <div class="hero-badge"><span>✦</span> Personal Finance Tracker</div>
         <h1 class="hero-title">
             Know where your<br>
             <em>money goes</em>
@@ -17,40 +17,48 @@
             one transaction at a time.
         </p>
         <div class="hero-actions">
-            <a href="{{ url_for('register') }}" class="btn-primary">Start tracking free</a>
-            <a href="{{ url_for('login') }}" class="btn-ghost">Sign in</a>
+            <a href="{{ url_for('register') }}" class="btn-primary">Start tracking free <span aria-hidden="true">→</span></a>
+            <button type="button" class="btn-ghost video-trigger" id="video-trigger">
+                <span class="play-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"></path></svg>
+                </span>
+                See how it works
+            </button>
         </div>
     </div>
     <div class="hero-visual">
         <div class="mock-card">
             <div class="mock-card-header">
-                <span class="mock-label">March 2026</span>
-                <span class="mock-total">₹12,450</span>
+                <span class="mock-label"><span class="calendar-icon" aria-hidden="true">▣</span> March 2026 <span>⌄</span></span>
+                <div class="mock-total-wrap">
+                    <span class="mock-total">₹12,450</span>
+                    <span class="mock-change">↗ <strong>+12%</strong></span>
+                </div>
             </div>
             <div class="mock-bars">
                 <div class="mock-bar-row">
-                    <span class="mock-cat">Bills</span>
+                    <span class="mock-cat"><span class="category-icon">▤</span> Bills</span>
                     <div class="mock-bar-track">
                         <div class="mock-bar" style="width: 72%"></div>
                     </div>
                     <span class="mock-amt">₹4,500</span>
                 </div>
                 <div class="mock-bar-row">
-                    <span class="mock-cat">Food</span>
+                    <span class="mock-cat"><span class="category-icon">♨</span> Food</span>
                     <div class="mock-bar-track">
                         <div class="mock-bar mock-bar-2" style="width: 52%"></div>
                     </div>
                     <span class="mock-amt">₹3,200</span>
                 </div>
                 <div class="mock-bar-row">
-                    <span class="mock-cat">Health</span>
+                    <span class="mock-cat"><span class="category-icon">♥</span> Health</span>
                     <div class="mock-bar-track">
                         <div class="mock-bar mock-bar-3" style="width: 33%"></div>
                     </div>
                     <span class="mock-amt">₹2,050</span>
                 </div>
                 <div class="mock-bar-row">
-                    <span class="mock-cat">Transport</span>
+                    <span class="mock-cat"><span class="category-icon">▰</span> Transport</span>
                     <div class="mock-bar-track">
                         <div class="mock-bar mock-bar-4" style="width: 28%"></div>
                     </div>
@@ -58,10 +66,39 @@
                 </div>
             </div>
         </div>
+        <div class="hero-spark hero-spark-left" aria-hidden="true">✦</div>
+        <div class="hero-spark hero-spark-right" aria-hidden="true">╱╱</div>
+    </div>
+
+    <div class="hero-landscape" aria-hidden="true">
+        <div class="hero-hill hero-hill-left"></div>
+        <div class="hero-hill hero-hill-right"></div>
+    </div>
+    <div class="savings-jar" aria-hidden="true">
+        <div class="jar-sprout">
+            <span class="jar-leaf jar-leaf-left"></span>
+            <span class="jar-leaf jar-leaf-right"></span>
+            <span class="jar-stem"></span>
+        </div>
+        <div class="jar-lid"></div>
+        <div class="jar-glass">
+            <span class="jar-coins">₹</span>
+            <span class="jar-coins jar-coins-back">$</span>
+        </div>
+    </div>
+    <span class="jar-spark jar-spark-left" aria-hidden="true">✦</span>
+    <span class="jar-spark jar-spark-right" aria-hidden="true">✦</span>
+    <a class="hero-scroll" href="#features" aria-label="Scroll to features">
+        <span>⌄</span>
+    </a>
+    <div class="hero-mantra" aria-hidden="true">
+        <span>Plan better.</span>
+        <em>Spend smarter.</em>
+        <i></i>
     </div>
 </section>
 
-<section class="features">
+<section class="features" id="features">
     <div class="features-inner">
         <div class="feature-card">
             <div class="feature-icon">₹</div>
@@ -81,12 +118,47 @@
     </div>
 </section>
 
-<section class="cta-section">
+<section class="cta-section" id="about">
     <div class="cta-inner">
         <h2 class="cta-title">Ready to take control?</h2>
         <p class="cta-body">Join thousands of people who track their expenses with Spendly.</p>
         <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
     </div>
 </section>
+
+<section class="tips-section" id="tips">
+    <div class="tips-inner">
+        <p class="section-kicker">Simple money habits</p>
+        <h2>Plan better. Spend smarter.</h2>
+        <div class="tip-grid">
+            <article><span>01</span><h3>Track as you go</h3><p>Record purchases while they are fresh so every rupee stays accounted for.</p></article>
+            <article><span>02</span><h3>Review by category</h3><p>Use spending patterns to spot habits and adjust your monthly priorities.</p></article>
+            <article><span>03</span><h3>Set a clear goal</h3><p>Give each month a purpose, from everyday essentials to long-term savings.</p></article>
+        </div>
+    </div>
+</section>
+
+<section class="faq-section" id="faq">
+    <div class="faq-inner">
+        <p class="section-kicker">FAQ</p>
+        <h2>Common questions</h2>
+        <details><summary>Is Spendly free to use?</summary><p>Yes. You can create an account and begin tracking expenses at no cost.</p></details>
+        <details><summary>Can I track expenses by category?</summary><p>Yes. You can organize expenses into categories such as bills, food, health and transport.</p></details>
+        <details><summary>Is my expense data private?</summary><p>Your account and financial records should remain private and accessible only to you.</p></details>
+    </div>
+</section>
+
+<div class="video-modal" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title" hidden>
+    <div class="video-modal-backdrop" data-modal-close></div>
+    <div class="video-modal-panel">
+        <div class="video-modal-header">
+            <h2 id="video-modal-title">See how Spendly works</h2>
+            <button type="button" class="video-modal-close" id="video-modal-close" aria-label="Close video">×</button>
+        </div>
+        <div class="video-modal-body">
+            <div class="video-frame" id="video-frame"></div>
+        </div>
+    </div>
+</div>
 
 {% endblock %}
