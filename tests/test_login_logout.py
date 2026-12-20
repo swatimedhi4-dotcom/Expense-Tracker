@@ -119,12 +119,8 @@ def test_logout_clears_session_and_redirects(client):
         assert "user_name" not in session
 
 
-def test_profile_placeholder_shows_logout_link(client):
-    with client.session_transaction() as session:
-        session["user_id"] = 123
-        session["user_name"] = "Test User"
-
+def test_profile_requires_login(client):
     response = client.get("/profile")
 
-    assert response.status_code == 200
-    assert b'href="/logout">Logout</a>' in response.data
+    assert response.status_code == 302
+    assert response.headers["Location"].endswith("/login")
