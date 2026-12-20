@@ -1,11 +1,12 @@
 import re
 import sqlite3
 
-from flask import Flask, redirect, render_template, request, url_for
+from flask import Flask, redirect, render_template, request, session, url_for
 from database.db import close_db, get_db, init_db, seed_db
-from werkzeug.security import generate_password_hash
+from werkzeug.security import check_password_hash, generate_password_hash
 
 app = Flask(__name__)
+app.secret_key = "spendly-development-secret"
 app.teardown_appcontext(close_db)
 
 
@@ -88,9 +89,30 @@ def register():
     return redirect(url_for("login"))
 
 
-@app.route("/login")
+@app.route("/login", methods=["GET", "POST"])
 def login():
-    return render_template("login.html")
+    if request.method == "GET":
+        return render_template("login.html", email="", error=None)
+
+    email = request.form.get("email", "").strip().lower()
+    password = request.form.get("password", "")
+
+    user = get_db().execute(
+        "SELECT id, name, email, password_hash "
+        "FROM users WHERE lower(email) = ?",
+        (email,),
+    ).fetchone()
+
+    if user is None or not check_password_hash(user["password_hash"], password):
+        return render_template(
+            "login.html",
+            email=email,
+            error="Invalid email or password.",
+        )
+
+    session["user_id"] = user["id"]
+    session["user_name"] = user["name"]
+    return redirect(url_for("profile"))
 
 
 @app.route("/terms")
@@ -104,12 +126,16 @@ def terms():
 
 @app.route("/logout")
 def logout():
-    return "Logout — coming in Step 3"
+    session.clear()
+    return redirect(url_for("login"))
 
 
 @app.route("/profile")
 def profile():
-    return "Profile page — coming in Step 4"
+    return (
+        "Profile page — coming in Step 4"
+        f'<br><a href="{url_for("logout")}">Logout</a>'
+    )
 
 
 @app.route("/expenses/add")
