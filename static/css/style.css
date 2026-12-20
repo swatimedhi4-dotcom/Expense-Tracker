@@ -830,6 +830,275 @@ section[id] {
 .auth-switch a:hover { text-decoration: underline; }
 
 /* ------------------------------------------------------------------ */
+/* Profile page                                                        */
+/* ------------------------------------------------------------------ */
+
+.profile-section {
+    padding: 4rem 2rem 5rem;
+    background:
+        radial-gradient(circle at top right, var(--accent-light), transparent 28rem),
+        var(--paper);
+}
+
+.profile-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+    padding: 2rem;
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 16px 40px rgba(15, 15, 15, 0.05);
+}
+
+.profile-identity {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.profile-avatar {
+    display: grid;
+    width: 76px;
+    height: 76px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-size: 2rem;
+}
+
+.profile-kicker,
+.profile-welcome {
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.profile-welcome {
+    margin-top: 0.15rem;
+    color: var(--ink-muted);
+}
+
+.profile-name {
+    margin-top: 0.15rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.profile-email {
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+}
+
+.profile-account-type {
+    display: inline-block;
+    margin-top: 0.45rem;
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.profile-logout {
+    flex: 0 0 auto;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.profile-logout:hover {
+    border-color: var(--danger);
+    background: var(--danger-light);
+    color: var(--danger);
+}
+
+.profile-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.profile-stat {
+    padding: 1.35rem 1.5rem;
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.profile-stat-accent {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.profile-stat p {
+    color: var(--ink-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.profile-stat-accent p { color: #dce8df; }
+
+.profile-stat strong {
+    display: block;
+    margin-top: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 400;
+}
+
+.profile-stat-accent strong { color: var(--paper); }
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+    gap: 1.25rem;
+}
+
+.profile-card {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.profile-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem;
+}
+
+.profile-card-header h2,
+.profile-details h2 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 400;
+}
+
+.expense-table-wrap {
+    overflow-x: auto;
+}
+
+.expense-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.expense-table th,
+.expense-table td {
+    padding: 0.9rem 1.5rem;
+    border-top: 1px solid var(--border-soft);
+    text-align: left;
+}
+
+.expense-table th {
+    color: var(--ink-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.expense-table td {
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+}
+
+.expense-category {
+    display: inline-block;
+    padding: 0.25rem 0.55rem;
+    border-radius: 999px;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.expense-amount {
+    color: var(--ink) !important;
+    font-weight: 600;
+    text-align: right;
+}
+
+.profile-empty {
+    padding: 3rem 1.5rem;
+    border-top: 1px solid var(--border-soft);
+    text-align: center;
+}
+
+.profile-empty-icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 0.75rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-family: var(--font-display);
+}
+
+.profile-empty h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+}
+
+.profile-empty p {
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+}
+
+.profile-details {
+    align-self: start;
+    padding: 1.5rem;
+}
+
+.profile-details h2 {
+    margin-bottom: 1.25rem;
+}
+
+.profile-details dl {
+    display: grid;
+    gap: 0;
+}
+
+.profile-details dl div {
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--border-soft);
+}
+
+.profile-details dt {
+    color: var(--ink-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.profile-details dd {
+    margin-top: 0.2rem;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------------ */
 /* Terms page                                                          */
 /* ------------------------------------------------------------------ */
 
@@ -1196,6 +1465,7 @@ body.modal-open { overflow: hidden; }
 
     .features-inner { grid-template-columns: 1fr; }
     .tip-grid { grid-template-columns: 1fr; }
+    .profile-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 600px) {
@@ -1223,4 +1493,13 @@ body.modal-open { overflow: hidden; }
     .video-modal-header { padding: 0.75rem; }
     .video-modal-header h2 { font-size: 1.05rem; }
     .video-modal-body { padding: 0 0.75rem 0.75rem; }
+    .profile-section { padding: 2.5rem 1rem 3.5rem; }
+    .profile-header { align-items: flex-start; padding: 1.25rem; }
+    .profile-identity { align-items: flex-start; gap: 0.85rem; }
+    .profile-avatar { width: 56px; height: 56px; font-size: 1.5rem; }
+    .profile-name { font-size: 1.6rem; }
+    .profile-logout { padding: 0.5rem 0.7rem; }
+    .profile-summary { grid-template-columns: 1fr; }
+    .expense-table th,
+    .expense-table td { padding-left: 1rem; padding-right: 1rem; }
 }

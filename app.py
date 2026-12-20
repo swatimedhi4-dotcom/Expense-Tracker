@@ -1,5 +1,6 @@
 import re
 import sqlite3
+from datetime import date
 
 from flask import Flask, redirect, render_template, request, session, url_for
 from database.db import close_db, get_db, init_db, seed_db
@@ -132,9 +133,51 @@ def logout():
 
 @app.route("/profile")
 def profile():
-    return (
-        "Profile page — coming in Step 4"
-        f'<br><a href="{url_for("logout")}">Logout</a>'
+    user_id = session.get("user_id")
+    if user_id is None:
+        return redirect(url_for("login"))
+
+    db = get_db()
+    user = db.execute(
+        "SELECT id, name, email, created_at "
+        "FROM users WHERE id = ?",
+        (user_id,),
+    ).fetchone()
+
+    if user is None:
+        session.clear()
+        return redirect(url_for("login"))
+
+    current_month = date.today().strftime("%Y-%m")
+    monthly_total = db.execute(
+        "SELECT COALESCE(SUM(amount), 0) "
+        "FROM expenses "
+        "WHERE user_id = ? AND substr(date, 1, 7) = ?",
+        (user_id, current_month),
+    ).fetchone()[0]
+
+    totals = db.execute(
+        "SELECT COALESCE(SUM(amount), 0) AS total, COUNT(*) AS count "
+        "FROM expenses WHERE user_id = ?",
+        (user_id,),
+    ).fetchone()
+
+    recent_expenses = db.execute(
+        "SELECT date, category, description, amount "
+        "FROM expenses "
+        "WHERE user_id = ? "
+        "ORDER BY date DESC, id DESC "
+        "LIMIT 5",
+        (user_id,),
+    ).fetchall()
+
+    return render_template(
+        "profile.html",
+        user=user,
+        monthly_total=monthly_total,
+        total_spent=totals["total"],
+        expense_count=totals["count"],
+        recent_expenses=recent_expenses,
     )
 
 
