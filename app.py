@@ -2,7 +2,7 @@ import re
 import sqlite3
 from datetime import date
 
-from flask import Flask, redirect, render_template, request, session, url_for
+from flask import Flask, jsonify, redirect, render_template, request, session, url_for
 from database.db import close_db, get_db, init_db, seed_db
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -14,6 +14,28 @@ app.teardown_appcontext(close_db)
 with app.app_context():
     init_db()
     seed_db()
+
+
+def get_expense_summary(db, user_id):
+    current_month = date.today().strftime("%Y-%m")
+    monthly_total = db.execute(
+        "SELECT COALESCE(SUM(amount), 0) "
+        "FROM expenses "
+        "WHERE user_id = ? AND substr(date, 1, 7) = ?",
+        (user_id, current_month),
+    ).fetchone()[0]
+
+    totals = db.execute(
+        "SELECT COALESCE(SUM(amount), 0) AS total, COUNT(*) AS count "
+        "FROM expenses WHERE user_id = ?",
+        (user_id,),
+    ).fetchone()
+
+    return {
+        "monthly_total": monthly_total,
+        "total_spent": totals["total"],
+        "expense_count": totals["count"],
+    }
 
 
 # ------------------------------------------------------------------ #
@@ -148,19 +170,7 @@ def profile():
         session.clear()
         return redirect(url_for("login"))
 
-    current_month = date.today().strftime("%Y-%m")
-    monthly_total = db.execute(
-        "SELECT COALESCE(SUM(amount), 0) "
-        "FROM expenses "
-        "WHERE user_id = ? AND substr(date, 1, 7) = ?",
-        (user_id, current_month),
-    ).fetchone()[0]
-
-    totals = db.execute(
-        "SELECT COALESCE(SUM(amount), 0) AS total, COUNT(*) AS count "
-        "FROM expenses WHERE user_id = ?",
-        (user_id,),
-    ).fetchone()
+    summary = get_expense_summary(db, user_id)
 
     recent_expenses = db.execute(
         "SELECT date, category, description, amount "
@@ -174,10 +184,99 @@ def profile():
     return render_template(
         "profile.html",
         user=user,
-        monthly_total=monthly_total,
-        total_spent=totals["total"],
-        expense_count=totals["count"],
+        monthly_total=summary["monthly_total"],
+        total_spent=summary["total_spent"],
+        expense_count=summary["expense_count"],
         recent_expenses=recent_expenses,
+    )
+
+
+@app.route("/api/summary")
+def expense_summary():
+    user_id = session.get("user_id")
+    if user_id is None:
+        return redirect(url_for("login"))
+
+    db = get_db()
+    user = db.execute(
+        "SELECT id FROM users WHERE id = ?",
+        (user_id,),
+    ).fetchone()
+    if user is None:
+        session.clear()
+        return redirect(url_for("login"))
+
+    return jsonify(get_expense_summary(db, user_id))
+
+
+@app.route("/expenses")
+def expenses():
+    user_id = session.get("user_id")
+    if user_id is None:
+        return redirect(url_for("login"))
+
+    db = get_db()
+    user = db.execute(
+        "SELECT id, name, email, created_at "
+        "FROM users WHERE id = ?",
+        (user_id,),
+    ).fetchone()
+
+    if user is None:
+        session.clear()
+        return redirect(url_for("login"))
+
+    summary = get_expense_summary(db, user_id)
+    transaction_history = db.execute(
+        "SELECT id, date, category, description, amount "
+        "FROM expenses "
+        "WHERE user_id = ? "
+        "ORDER BY date DESC, id DESC",
+        (user_id,),
+    ).fetchall()
+
+    return render_template(
+        "profile.html",
+        user=user,
+        monthly_total=summary["monthly_total"],
+        total_spent=summary["total_spent"],
+        expense_count=summary["expense_count"],
+        recent_expenses=transaction_history,
+        expenses=transaction_history,
+        transaction_history=transaction_history,
+    )
+
+
+@app.route("/expenses/category-breakdown")
+def category_breakdown():
+    user_id = session.get("user_id")
+    if user_id is None:
+        return redirect(url_for("login"))
+
+    db = get_db()
+    user = db.execute(
+        "SELECT id FROM users WHERE id = ?",
+        (user_id,),
+    ).fetchone()
+
+    if user is None:
+        session.clear()
+        return redirect(url_for("login"))
+
+    breakdown = db.execute(
+        "SELECT category, COALESCE(SUM(amount), 0) AS total "
+        "FROM expenses "
+        "WHERE user_id = ? "
+        "GROUP BY category "
+        "ORDER BY total DESC, category ASC",
+        (user_id,),
+    ).fetchall()
+
+    return jsonify(
+        category_breakdown=[
+            {"category": row["category"], "total": row["total"]}
+            for row in breakdown
+        ]
     )
 
 
