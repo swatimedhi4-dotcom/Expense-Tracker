@@ -1,0 +1,58 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "'C:/Users/Swati Medhi/.arize/harness/venv/Scripts/arize-harness.exe' hook copilot session-start",
+        "bash": "'C:/Users/Swati Medhi/.arize/harness/venv/Scripts/arize-harness.exe' hook copilot session-start",
+        "windows": "& 'C:/Users/Swati Medhi/.arize/harness/venv/Scripts/arize-harness.exe' hook copilot session-start",
+        "powershell": "& 'C:/Users/Swati Medhi/.arize/harness/venv/Scripts/arize-harness.exe' hook copilot session-start"
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "type": "command",
+        "command": "'C:/Users/Swati Medhi/.arize/harness/venv/Scripts/arize-harness.exe' hook copilot user-prompt",
+        "bash": "'C:/Users/Swati Medhi/.arize/harness/venv/Scripts/arize-harness.exe' hook copilot user-prompt",
+        "windows": "& 'C:/Users/Swati Medhi/.arize/harness/venv/Scripts/arize-harness.exe' hook copilot user-prompt",
+        "powershell": "& 'C:/Users/Swati Medhi/.arize/harness/venv/Scripts/arize-harness.exe' hook copilot user-prompt"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "type": "command",
+        "command": "'C:/Users/Swati Medhi/.arize/harness/venv/Scripts/arize-harness.exe' hook copilot pre-tool",
+        "bash": "'C:/Users/Swati Medhi/.arize/harness/venv/Scripts/arize-harness.exe' hook copilot pre-tool",
+        "windows": "& 'C:/Users/Swati Medhi/.arize/harness/venv/Scripts/arize-harness.exe' hook copilot pre-tool",
+        "powershell": "& 'C:/Users/Swati Medhi/.arize/harness/venv/Scripts/arize-harness.exe' hook copilot pre-tool"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "type": "command",
+        "command": "'C:/Users/Swati Medhi/.arize/harness/venv/Scripts/arize-harness.exe' hook copilot post-tool",
+        "bash": "'C:/Users/Swati Medhi/.arize/harness/venv/Scripts/arize-harness.exe' hook copilot post-tool",
+        "windows": "& 'C:/Users/Swati Medhi/.arize/harness/venv/Scripts/arize-harness.exe' hook copilot post-tool",
+        "powershell": "& 'C:/Users/Swati Medhi/.arize/harness/venv/Scripts/arize-harness.exe' hook copilot post-tool"
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "'C:/Users/Swati Medhi/.arize/harness/venv/Scripts/arize-harness.exe' hook copilot stop",
+        "bash": "'C:/Users/Swati Medhi/.arize/harness/venv/Scripts/arize-harness.exe' hook copilot stop",
+        "windows": "& 'C:/Users/Swati Medhi/.arize/harness/venv/Scripts/arize-harness.exe' hook copilot stop",
+        "powershell": "& 'C:/Users/Swati Medhi/.arize/harness/venv/Scripts/arize-harness.exe' hook copilot stop"
+      }
+    ],
+    "SubagentStop": [
+      {
+        "type": "command",
+        "command": "'C:/Users/Swati Medhi/.arize/harness/venv/Scripts/arize-harness.exe' hook copilot subagent-stop",
+        "bash": "'C:/Users/Swati Medhi/.arize/harness/venv/Scripts/arize-harness.exe' hook copilot subagent-stop",
+        "windows": "& 'C:/Users/Swati Medhi/.arize/harness/venv/Scripts/arize-harness.exe' hook copilot subagent-stop",
+        "powershell": "& 'C:/Users/Swati Medhi/.arize/harness/venv/Scripts/arize-harness.exe' hook copilot subagent-stop"
+      }
+    ]
+  }
+}
