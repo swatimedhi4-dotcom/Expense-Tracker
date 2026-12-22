@@ -45,6 +45,26 @@
                     </div>
                 </div>
 
+                <form class="expense-filter" action="{{ url_for('profile') }}" method="get">
+                    <div class="expense-filter-fields">
+                        <label>
+                            <span>From date</span>
+                            <input type="date" name="from_date" value="{{ from_date or '' }}">
+                        </label>
+                        <label>
+                            <span>To date</span>
+                            <input type="date" name="to_date" value="{{ to_date or '' }}">
+                        </label>
+                    </div>
+                    <div class="expense-filter-actions">
+                        <button type="submit">Filter</button>
+                        <a href="{{ url_for('profile') }}">Reset</a>
+                    </div>
+                    {% if filter_error %}
+                    <p class="expense-filter-error" role="alert">{{ filter_error }}</p>
+                    {% endif %}
+                </form>
+
                 {% if recent_expenses %}
                 <div class="expense-table-wrap">
                     <table class="expense-table">

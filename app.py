@@ -1,6 +1,6 @@
 import re
 import sqlite3
-from datetime import date
+from datetime import date, datetime
 
 from flask import Flask, jsonify, redirect, render_template, request, session, url_for
 from database.db import close_db, get_db, init_db, seed_db
@@ -172,14 +172,82 @@ def profile():
 
     summary = get_expense_summary(db, user_id)
 
-    recent_expenses = db.execute(
-        "SELECT date, category, description, amount "
-        "FROM expenses "
-        "WHERE user_id = ? "
-        "ORDER BY date DESC, id DESC "
-        "LIMIT 5",
-        (user_id,),
-    ).fetchall()
+    from_date = request.args.get("from_date", "").strip()
+    to_date = request.args.get("to_date", "").strip()
+    filter_error = None
+
+    parsed_from = None
+    parsed_to = None
+
+    if from_date:
+        try:
+            parsed_from = datetime.strptime(from_date, "%Y-%m-%d")
+            if parsed_from.strftime("%Y-%m-%d") != from_date:
+                raise ValueError
+        except ValueError:
+            filter_error = "Please enter valid dates in YYYY-MM-DD format."
+
+    if to_date and filter_error is None:
+        try:
+            parsed_to = datetime.strptime(to_date, "%Y-%m-%d")
+            if parsed_to.strftime("%Y-%m-%d") != to_date:
+                raise ValueError
+        except ValueError:
+            filter_error = "Please enter valid dates in YYYY-MM-DD format."
+
+    if (
+        filter_error is None
+        and parsed_from is not None
+        and parsed_to is not None
+        and parsed_from > parsed_to
+    ):
+        filter_error = "The from date cannot be later than the to date."
+
+    if filter_error is not None:
+        recent_expenses = db.execute(
+            "SELECT date, category, description, amount "
+            "FROM expenses "
+            "WHERE user_id = ? "
+            "ORDER BY date DESC, id DESC "
+            "LIMIT 5",
+            (user_id,),
+        ).fetchall()
+    elif parsed_from is not None and parsed_to is not None:
+        recent_expenses = db.execute(
+            "SELECT date, category, description, amount "
+            "FROM expenses "
+            "WHERE user_id = ? AND date >= ? AND date <= ? "
+            "ORDER BY date DESC, id DESC "
+            "LIMIT 5",
+            (user_id, from_date, to_date),
+        ).fetchall()
+    elif parsed_from is not None:
+        recent_expenses = db.execute(
+            "SELECT date, category, description, amount "
+            "FROM expenses "
+            "WHERE user_id = ? AND date >= ? "
+            "ORDER BY date DESC, id DESC "
+            "LIMIT 5",
+            (user_id, from_date),
+        ).fetchall()
+    elif parsed_to is not None:
+        recent_expenses = db.execute(
+            "SELECT date, category, description, amount "
+            "FROM expenses "
+            "WHERE user_id = ? AND date <= ? "
+            "ORDER BY date DESC, id DESC "
+            "LIMIT 5",
+            (user_id, to_date),
+        ).fetchall()
+    else:
+        recent_expenses = db.execute(
+            "SELECT date, category, description, amount "
+            "FROM expenses "
+            "WHERE user_id = ? "
+            "ORDER BY date DESC, id DESC "
+            "LIMIT 5",
+            (user_id,),
+        ).fetchall()
 
     return render_template(
         "profile.html",
@@ -188,6 +256,9 @@ def profile():
         total_spent=summary["total_spent"],
         expense_count=summary["expense_count"],
         recent_expenses=recent_expenses,
+        from_date=from_date,
+        to_date=to_date,
+        filter_error=filter_error,
     )
 
 

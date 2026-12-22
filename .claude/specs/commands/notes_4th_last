@@ -146,7 +146,7 @@ read the spec doc created
 
 next make the implementation plan
 manually approve edits
-run the app and see if date feature working
+run the app and see if date feature working (for users without id in expenses of db, we cant see their transactions for different period of dates)
 
 /test-feature 06-date-filter-profile
 test writer subagent works: makes a new folder with the new  test cases, then next test runner works
@@ -154,7 +154,19 @@ if any error ask copilot to remove the bugs
 next: /code-review-feature 06-date-filter-profile
 both sequrity review and code quality review subagents triggered
 
+
+Q. Here why are we testing after getting our desired feature of date filter profile
+
+Manual testing only checked a happy path on the UI, so the workflow runs automated tests after implementation to catch edge cases, validation issues, and bugs before pushing to Git
+
+Q. Does implementing the action plan means changing the app thru code or just making the plan without app changes 43:45
+
+Implementing the action plan means actually changing the app's code to fix the issues flagged during the code review (43:20-43:56). Right after confirming yes around 43:45, the f-string SQL query issue is patched in the codebase and the profile page is re-checked to confirm the date filter still works (43:24-44:11).
+
+
+
 run the app and check if everything ok
+
 
 git add .
 git commit -m 'add date filter to profile pg'
