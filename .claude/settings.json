@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c \"import sys,json,subprocess; data=json.load(sys.stdin); file=data.get('tool_input',{}).get('file_path',''); subprocess.run(['python3','-m','black','--quiet',file]) if file.endswith('.py') else None\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c \"import sys,json; data=json.load(sys.stdin); cmd=data.get('tool_input',{}).get('command',''); protected=['spendly.db','.env','migrations/']; dangerous=['rm ','rm -','unlink','truncate ']; blocked=next((p for d in dangerous if d in cmd for p in protected if p in cmd),None); print(f'BLOCKED: Cannot run destructive command on protected file: {blocked}',file=sys.stderr) if blocked else None; sys.exit(2) if blocked else None\""
+          }
+        ]
+      }
+    ]
+  }
+}

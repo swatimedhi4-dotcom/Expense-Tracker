@@ -1,6 +1,7 @@
 import re
 import sqlite3
 from datetime import date, datetime
+from decimal import Decimal, InvalidOperation
 
 from flask import Flask, jsonify, redirect, render_template, request, session, url_for
 from database.db import close_db, get_db, init_db, seed_db
@@ -9,6 +10,16 @@ from werkzeug.security import check_password_hash, generate_password_hash
 app = Flask(__name__)
 app.secret_key = "spendly-development-secret"
 app.teardown_appcontext(close_db)
+
+EXPENSE_CATEGORIES = [
+    "Food",
+    "Transport",
+    "Bills",
+    "Health",
+    "Entertainment",
+    "Shopping",
+    "Other",
+]
 
 
 with app.app_context():
@@ -205,7 +216,7 @@ def profile():
 
     if filter_error is not None:
         recent_expenses = db.execute(
-            "SELECT date, category, description, amount "
+            "SELECT id, date, category, description, amount "
             "FROM expenses "
             "WHERE user_id = ? "
             "ORDER BY date DESC, id DESC "
@@ -214,7 +225,7 @@ def profile():
         ).fetchall()
     elif parsed_from is not None and parsed_to is not None:
         recent_expenses = db.execute(
-            "SELECT date, category, description, amount "
+            "SELECT id, date, category, description, amount "
             "FROM expenses "
             "WHERE user_id = ? AND date >= ? AND date <= ? "
             "ORDER BY date DESC, id DESC "
@@ -223,7 +234,7 @@ def profile():
         ).fetchall()
     elif parsed_from is not None:
         recent_expenses = db.execute(
-            "SELECT date, category, description, amount "
+            "SELECT id, date, category, description, amount "
             "FROM expenses "
             "WHERE user_id = ? AND date >= ? "
             "ORDER BY date DESC, id DESC "
@@ -232,7 +243,7 @@ def profile():
         ).fetchall()
     elif parsed_to is not None:
         recent_expenses = db.execute(
-            "SELECT date, category, description, amount "
+            "SELECT id, date, category, description, amount "
             "FROM expenses "
             "WHERE user_id = ? AND date <= ? "
             "ORDER BY date DESC, id DESC "
@@ -241,7 +252,7 @@ def profile():
         ).fetchall()
     else:
         recent_expenses = db.execute(
-            "SELECT date, category, description, amount "
+            "SELECT id, date, category, description, amount "
             "FROM expenses "
             "WHERE user_id = ? "
             "ORDER BY date DESC, id DESC "
@@ -356,9 +367,133 @@ def add_expense():
     return "Add expense — coming in Step 7"
 
 
-@app.route("/expenses/<int:id>/edit")
+@app.route("/expenses/<int:id>/edit", methods=["GET", "POST"])
 def edit_expense(id):
-    return "Edit expense — coming in Step 8"
+    user_id = session.get("user_id")
+    if user_id is None:
+        return redirect(url_for("login"))
+
+    db = get_db()
+    user = db.execute(
+        "SELECT id FROM users WHERE id = ?",
+        (user_id,),
+    ).fetchone()
+    if user is None:
+        session.clear()
+        return redirect(url_for("login"))
+
+    expense = db.execute(
+        "SELECT id, amount, category, date, description "
+        "FROM expenses WHERE id = ? AND user_id = ?",
+        (id, user_id),
+    ).fetchone()
+    if expense is None:
+        return "Expense not found", 404
+
+    if request.method == "GET":
+        return render_template(
+            "edit_expense.html",
+            expense=expense,
+            categories=EXPENSE_CATEGORIES,
+            error=None,
+        )
+
+    amount_value = request.form.get("amount", "").strip()
+    category = request.form.get("category", "").strip()
+    date_value = request.form.get("date", "").strip()
+    description = request.form.get("description", "").strip()
+
+    try:
+        amount = Decimal(amount_value)
+    except (InvalidOperation, ValueError):
+        amount = None
+
+    if amount is None or not amount.is_finite() or amount <= 0:
+        return render_template(
+            "edit_expense.html",
+            expense=expense,
+            categories=EXPENSE_CATEGORIES,
+            amount=amount_value,
+            category_value=category,
+            date_value=date_value,
+            description=description,
+            error="Please enter an amount greater than zero.",
+        )
+
+    if category not in EXPENSE_CATEGORIES:
+        return render_template(
+            "edit_expense.html",
+            expense=expense,
+            categories=EXPENSE_CATEGORIES,
+            amount=amount_value,
+            category_value=category,
+            date_value=date_value,
+            description=description,
+            error="Please select a valid category.",
+        )
+
+    if not date_value:
+        return render_template(
+            "edit_expense.html",
+            expense=expense,
+            categories=EXPENSE_CATEGORIES,
+            amount=amount_value,
+            category_value=category,
+            date_value=date_value,
+            description=description,
+            error="Please enter a valid date in YYYY-MM-DD format.",
+        )
+
+    try:
+        parsed_date = datetime.strptime(date_value, "%Y-%m-%d")
+        if parsed_date.strftime("%Y-%m-%d") != date_value:
+            raise ValueError
+    except ValueError:
+        return render_template(
+            "edit_expense.html",
+            expense=expense,
+            categories=EXPENSE_CATEGORIES,
+            amount=amount_value,
+            category_value=category,
+            date_value=date_value,
+            description=description,
+            error="Please enter a valid date in YYYY-MM-DD format.",
+        )
+
+    if len(description) > 255:
+        return render_template(
+            "edit_expense.html",
+            expense=expense,
+            categories=EXPENSE_CATEGORIES,
+            amount=amount_value,
+            category_value=category,
+            date_value=date_value,
+            description=description,
+            error="Description must be 255 characters or fewer.",
+        )
+
+    try:
+        db.execute(
+            "UPDATE expenses "
+            "SET amount = ?, category = ?, date = ?, description = ? "
+            "WHERE id = ? AND user_id = ?",
+            (float(amount), category, date_value, description, id, user_id),
+        )
+        db.commit()
+    except sqlite3.IntegrityError:
+        db.rollback()
+        return render_template(
+            "edit_expense.html",
+            expense=expense,
+            categories=EXPENSE_CATEGORIES,
+            amount=amount_value,
+            category_value=category,
+            date_value=date_value,
+            description=description,
+            error="The expense could not be updated.",
+        )
+
+    return redirect(url_for("profile"))
 
 
 @app.route("/expenses/<int:id>/delete")

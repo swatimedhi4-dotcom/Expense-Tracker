@@ -176,6 +176,11 @@ git checkout main
 git branch -D branch name
 git pull origin main
 
+if did work on main only:
+git add .
+git commit -m 'add date filter to profile pg'
+git push origin main
+
 
 
 

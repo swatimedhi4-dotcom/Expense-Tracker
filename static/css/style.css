@@ -1107,6 +1107,16 @@ section[id] {
     font-weight: 600;
 }
 
+.expense-edit-link {
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.expense-edit-link:hover {
+    text-decoration: underline;
+}
+
 .expense-amount {
     color: var(--ink) !important;
     font-weight: 600;

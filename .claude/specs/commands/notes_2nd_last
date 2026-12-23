@@ -1,0 +1,50 @@
+HOOKS: 
+
+copilot is agentic in nature. It can use tools, inspect and modify project files, run commands and tests, and complete multi-step software tasks autonomously within approved permissions.
+
+coding harness: process of converting a raw llm to agentic nature (or coding harness). In the video, the host compares an LLM to a horse's raw power and the harness to the straps and equipment that steer it safely, or describes the LLM as the brain and the harness as the body and nervous system (05:04, 12:51).
+
+What a Coding Harness Does
+
+Executes tools and commands: Reads and edits files, runs shell/bash commands, and passes tool outputs back to the model (llm)(08:31, 12:19).
+Manages state and context: Tracks conversation history, session memory, and context window usage (09:30, 10:34).
+Enforces safety and extensions: Handles permission checks, spawns subagents, connects external tools via MCP or plugins, and runs hooks
+
+llm(boss), probabilistic->coding harness (employee), deterministic
+llm asks coding harness to do tasks. sometimes llm orders unwanted task like deleting and coding harness needs to follow it. to prevent such things, we need hooks.
+
+sequence: 
+prompt->coding harness->llm (sends order to coding harness)
+
+Cycle 1: Model says "Read app.py" → harness reads the file → sends contents back to model.
+
+Cycle 2: Model says "Read database/schema.sql" → harness reads the file sends contents back.
+
+Cycle 3: Model says "Write the delete route to app.py" harness writes the code to disk → confirms success.
+
+Cycle 4: Model says "Run python -m pytest tests/"→ harness runs pytest → sends test output back.
+
+Cycle 5: Model sees all tests pass→ responds with final text: "I've added the expense deletion route with proper parameterized SQL and a confirmation step. All tests pass."
+
+
+SESSION LIFECYCLE
+
+The session lifecycle is the outer loop managed by the coding harness around one or more agent loops, spanning from starting a session and submitting prompts to ending the session 
+
+
+MAKE HOOKS IN SETTINGS.JSON
+
+WE HV NO OPTION OF EDITTING EXPENSE FOR NOW IN THE APP:
+
+/rename edit-expense
+/create-spec 08 edit expense
+read the file and come up with implementation plan
+manual edits
+run app......now we can update expenses and save it too
+/test-feature 08-edit-expense.....(just like 4th notes from line 151)
+
+
+can create a command /ship to automatically commit changes, pull request, merge and delete
+(some commands like code-review aint under commands section of my folder)
+
+
