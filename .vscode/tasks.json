@@ -109,6 +109,150 @@
 			],
 			"isBackground": false,
 			"problemMatcher": []
+		},
+		{
+			"label": "git-commit-delete-option",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"commit",
+				"-m",
+				"delete option added",
+				"-m",
+				"Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "git-push-origin-main",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"push",
+				"origin",
+				"main"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "railway-login",
+			"type": "shell",
+			"command": "railway",
+			"args": [
+				"login"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "railway-login-cmd",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"C:\\Users\\Swati Medhi\\AppData\\Roaming\\npm\\railway.cmd login"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "railway-login-cmd-quoted",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"call \"C:\\Users\\Swati Medhi\\AppData\\Roaming\\npm\\railway.cmd\" login"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "railway-login-node",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"C:\\Users\\Swati Medhi\\AppData\\Roaming\\npm\\node_modules\\@railway\\cli\\bin\\railway.js",
+				"login"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "railway-login-debug",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"C:\\Users\\Swati Medhi\\AppData\\Roaming\\npm\\node_modules\\@railway\\cli\\bin\\railway.js",
+				"login",
+				"--browserless"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "railway-whoami",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"C:\\Users\\Swati Medhi\\AppData\\Roaming\\npm\\node_modules\\@railway\\cli\\bin\\railway.js",
+				"whoami"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "railway-login-help",
+			"type": "shell",
+			"command": "C:\\Users\\Swati Medhi\\AppData\\Roaming\\npm\\node_modules\\@railway\\cli\\bin\\railway.exe",
+			"args": [
+				"login",
+				"--help"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "git-deploy-port-fix",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"add",
+				"app.py",
+				"requirements.txt",
+				"Procfile"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "commit-deploy-port-fix",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"commit",
+				"-m",
+				"fix Railway deployment port",
+				"-m",
+				"Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "push-deploy-port-fix",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"push",
+				"origin",
+				"main"
+			],
+			"isBackground": false,
+			"problemMatcher": []
 		}
 	]
 }

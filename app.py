@@ -363,9 +363,117 @@ def category_breakdown():
     )
 
 
-@app.route("/expenses/add")
+@app.route("/expenses/add", methods=["GET", "POST"])
 def add_expense():
-    return "Add expense — coming in Step 7"
+    user_id = session.get("user_id")
+    if user_id is None:
+        return redirect(url_for("login"))
+
+    db = get_db()
+    user = db.execute(
+        "SELECT id FROM users WHERE id = ?",
+        (user_id,),
+    ).fetchone()
+    if user is None:
+        session.clear()
+        return redirect(url_for("login"))
+
+    if request.method == "GET":
+        return render_template(
+            "add_expense.html",
+            categories=EXPENSE_CATEGORIES,
+            error=None,
+        )
+
+    amount_value = request.form.get("amount", "").strip()
+    category = request.form.get("category", "").strip()
+    date_value = request.form.get("date", "").strip()
+    description = request.form.get("description", "").strip()
+
+    try:
+        amount = Decimal(amount_value)
+    except (InvalidOperation, ValueError):
+        amount = None
+
+    if amount is None or not amount.is_finite() or amount <= 0:
+        return render_template(
+            "add_expense.html",
+            categories=EXPENSE_CATEGORIES,
+            amount=amount_value,
+            category_value=category,
+            date_value=date_value,
+            description=description,
+            error="Please enter an amount greater than zero.",
+        )
+
+    if category not in EXPENSE_CATEGORIES:
+        return render_template(
+            "add_expense.html",
+            categories=EXPENSE_CATEGORIES,
+            amount=amount_value,
+            category_value=category,
+            date_value=date_value,
+            description=description,
+            error="Please select a valid category.",
+        )
+
+    if not date_value:
+        return render_template(
+            "add_expense.html",
+            categories=EXPENSE_CATEGORIES,
+            amount=amount_value,
+            category_value=category,
+            date_value=date_value,
+            description=description,
+            error="Please enter a valid date in YYYY-MM-DD format.",
+        )
+
+    try:
+        parsed_date = datetime.strptime(date_value, "%Y-%m-%d")
+        if parsed_date.strftime("%Y-%m-%d") != date_value:
+            raise ValueError
+    except ValueError:
+        return render_template(
+            "add_expense.html",
+            categories=EXPENSE_CATEGORIES,
+            amount=amount_value,
+            category_value=category,
+            date_value=date_value,
+            description=description,
+            error="Please enter a valid date in YYYY-MM-DD format.",
+        )
+
+    if len(description) > 255:
+        return render_template(
+            "add_expense.html",
+            categories=EXPENSE_CATEGORIES,
+            amount=amount_value,
+            category_value=category,
+            date_value=date_value,
+            description=description,
+            error="Description must be 255 characters or fewer.",
+        )
+
+    try:
+        db.execute(
+            "INSERT INTO expenses (user_id, amount, category, date, description) "
+            "VALUES (?, ?, ?, ?, ?)",
+            (user_id, float(amount), category, date_value, description),
+        )
+        db.commit()
+    except sqlite3.IntegrityError:
+        db.rollback()
+        return render_template(
+            "add_expense.html",
+            categories=EXPENSE_CATEGORIES,
+            amount=amount_value,
+            category_value=category,
+            date_value=date_value,
+            description=description,
+            error="The expense could not be added.",
+        )
+
+    return redirect(url_for("profile"))
 
 
 @app.route("/expenses/<int:id>/edit", methods=["GET", "POST"])

@@ -43,6 +43,8 @@
                         <p class="profile-kicker">Activity</p>
                         <h2>Recent expenses</h2>
                     </div>
+                    <a class="expense-add-link"
+                       href="{{ url_for('add_expense') }}">Add expense</a>
                 </div>
 
                 <form class="expense-filter" action="{{ url_for('profile') }}" method="get">
