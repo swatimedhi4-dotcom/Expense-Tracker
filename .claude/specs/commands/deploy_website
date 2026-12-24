@@ -1,0 +1,15 @@
+make an account in railway
+sign in with github account install railway: in terminal paste npm install -g @railway/cli
+next: railway login
+yes
+railway whoami (check if logged in)
+install plugins in railway:
+/plug marketplace add railway/railway-skills
+marketplace installed
+
+install plugin:
+/plugin install railway@railway-skills
+deploy this flask app to railway and give me a public url
+
+DEPLOYED APP READY!
+NOW RUN THE APP, NEWLY LOG IN AND SEE IT

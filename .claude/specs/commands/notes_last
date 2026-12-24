@@ -1,3 +1,83 @@
 SO THE SEQUENCE TILL NOW HV BEEN:
 CREATE SPEC->PLAN MODE->IMPLEMENTATION->TEST->CODE REVIEW->/SHIP
 
+/create-spec 09 delete expense
+read @.claude/specs/09-delete-expense.md andcome up with an implementation plan
+manually approve edits
+run the app to check
+u will get a dlt button against any transaction
+/ship-feature
+
+MCP: WHAT IF MY AI CAN CONTROL databases, git , ui out of just chatting (databases done; git not connected but can be connected; for generating ui from figma:::)
+prevent overloading: /mcp remove mcp server name
+
+for generating ui from figma:::connect claude with figma
+claude plugin install figma@claude-plugins-official
+/plugin->install tab (u will notice figma plugin)
+
+paste it in terminal:
+Examples
+
+i want to add an Analytics module to the Spendly expense tracker app.
+
+Here is the Figma design for the Coming Soon page:
+
+[https://www.figma.com/make/bwpDyazGwcTBRcDzeiB28E/Coming-Soon-Page-Wireframe? t=ivsBvjNlpbH1nBnA-6]
+
+Please do the following:
+
+Start collaborating
+
+Private
+
+1. Read the Figma design and convert it to a Jinja2 HTML template (analytics.html) that matches the design exactly
+
+Claude Code x MCP
+
+2. Add an "Analytics" menu item to the navbar in base.html (or wherever the navbar is defined)
+
+@April 16, 2026 9:23 PM
+
+The Analytics menu item should only be visible to logged in users in the navbar
+
+Seed Expense
+
+Seed User
+
+Spec Document
+
+3. Create a Flask route in app.py for/analytics that renders the coming soon page
+
+Instructions
+
+Protect this route so only logged in users
+
+New page
+
+can access it
+
+New page
+
+If a logged out user tries to visit /analytics directly via URL, redirect them to the login page
+
+Claude Code Course Curricul...
+
+4. Make sure the active state of the navbar highlights "Analytics" when on that page
+
+Claude Code Leftover topics
+
+More
+
+Keep the styling consistent with the existing Spendly design and use the same CSS patterns already in the project. Use whatever authentication mechanism is already being used in app.py (session, flask login, etc)- do not introduce a new auth library
+
+check it by running the app
+
+
+PLUGINS: to avoid problem of not able to make custom slash commands as wanted by the boss or ourselves, hooks may not work properly, so making exact replica is difficult ....so we package all of these workflow into a single entity and pass it on to junior developers....this entity is cd plugins
+ a folder which consists of everything we created like hooks, custom slash commands...
+
+ make a folder with sub folders: skills; hooks; commands; mcp.json
+ necessary plugin structure in ss and made like that
+
+HOW TO INSTALL OTHER PPL'S PLUGINS
+ MARKETPLACE: STORE MULTIPLE PLUGINS

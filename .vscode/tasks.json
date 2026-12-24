@@ -1,0 +1,114 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "pytest-delete-expense",
+			"type": "shell",
+			"command": "py",
+			"args": [
+				"-m",
+				"pytest",
+				"-q",
+				"tests/test_delete_expense.py"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "pytest-delete-expense-isolated",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"set PYTEST_DISABLE_PLUGIN_AUTOLOAD=1&& py -m pytest -q tests/test_delete_expense.py"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "pytest-full-suite",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"set PYTEST_DISABLE_PLUGIN_AUTOLOAD=1&& py -m pytest -q"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "spendly-dev-server",
+			"type": "shell",
+			"command": "py",
+			"args": [
+				"app.py"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "list-spendly-server-processes",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"tasklist /fi \"IMAGENAME eq py.exe\""
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "list-python-processes",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"tasklist"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "stop-spendly-dev-processes",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"Stop-Process -Id 25236 -ErrorAction SilentlyContinue; Stop-Process -Id 33564 -ErrorAction SilentlyContinue; Stop-Process -Id 27672 -ErrorAction SilentlyContinue"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "install-railway-cli",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"install",
+				"-g",
+				"@railway/cli"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "git-add-all",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"add",
+				"."
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
