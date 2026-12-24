@@ -65,6 +65,33 @@ def test_valid_login_redirects_and_creates_session(client, test_user):
         assert session["user_name"] == "Login Test User"
 
 
+def test_logged_in_user_getting_login_redirects_to_profile(client, test_user):
+    client.post(
+        "/login",
+        data={"email": TEST_EMAIL, "password": "secure123"},
+    )
+
+    response = client.get("/login")
+
+    assert response.status_code == 302
+    assert response.headers["Location"].endswith("/profile")
+
+
+def test_logged_in_session_survives_homepage_refresh(client, test_user):
+    client.post(
+        "/login",
+        data={"email": TEST_EMAIL, "password": "secure123"},
+    )
+
+    homepage_response = client.get("/")
+    refreshed_response = client.get("/")
+    profile_response = client.get("/profile")
+
+    assert homepage_response.status_code == 200
+    assert refreshed_response.status_code == 200
+    assert profile_response.status_code == 200
+
+
 def test_login_email_is_case_insensitive(client, test_user):
     response = client.post(
         "/login",

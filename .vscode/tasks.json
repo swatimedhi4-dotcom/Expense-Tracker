@@ -253,6 +253,268 @@
 			],
 			"isBackground": false,
 			"problemMatcher": []
+		},
+		{
+			"label": "commit-add-expense-profile-transition",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"commit",
+				"-m",
+				"add expense feature plus home to profile pg transition",
+				"-m",
+				"Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run Spendly Flask server",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"app.py"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Run Spendly Flask server with py",
+			"type": "shell",
+			"command": "py",
+			"args": [
+				"app.py"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Verify Spendly server",
+			"type": "shell",
+			"command": "curl",
+			"args": [
+				"-I",
+				"http://127.0.0.1:5001/"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Check Railway CLI",
+			"type": "shell",
+			"command": "railway",
+			"args": [
+				"whoami"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Check Railway login",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"railway whoami"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Railway direct whoami",
+			"type": "shell",
+			"command": "C:\\Users\\Swati Medhi\\AppData\\Roaming\\npm\\railway.cmd",
+			"args": [
+				"whoami"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Railway login",
+			"type": "shell",
+			"command": "C:\\Users\\Swati Medhi\\AppData\\Roaming\\npm\\railway.cmd",
+			"args": [
+				"login"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Verify Railway login",
+			"type": "shell",
+			"command": "C:\\Users\\Swati Medhi\\AppData\\Roaming\\npm\\railway.cmd",
+			"args": [
+				"whoami"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Verify Railway login complete",
+			"type": "shell",
+			"command": "C:\\Users\\Swati Medhi\\AppData\\Roaming\\npm\\railway.cmd",
+			"args": [
+				"whoami"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Check Railway CLI version",
+			"type": "shell",
+			"command": "C:\\Users\\Swati Medhi\\AppData\\Roaming\\npm\\railway.cmd",
+			"args": [
+				"--version"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Diagnose Railway CLI installation",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"where railway && where node && where npm"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Install Railway CLI",
+			"type": "shell",
+			"command": "C:\\Program Files\\nodejs\\npm.cmd",
+			"args": [
+				"install",
+				"-g",
+				"@railway/cli"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Railway browser login",
+			"type": "shell",
+			"command": "C:\\Users\\Swati Medhi\\AppData\\Roaming\\npm\\railway.cmd",
+			"args": [
+				"login"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Verify Railway account",
+			"type": "shell",
+			"command": "C:\\Users\\Swati Medhi\\AppData\\Roaming\\npm\\railway.cmd",
+			"args": [
+				"whoami"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Check Railway CLI version after install",
+			"type": "shell",
+			"command": "C:\\Users\\Swati Medhi\\AppData\\Roaming\\npm\\railway.cmd",
+			"args": [
+				"--version"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Diagnose Railway CLI entrypoint",
+			"type": "shell",
+			"command": "C:\\Program Files\\nodejs\\node.exe",
+			"args": [
+				"C:\\Users\\Swati Medhi\\AppData\\Roaming\\npm\\node_modules\\@railway\\cli\\bin\\railway.js",
+				"--version"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Railway browserless login",
+			"type": "shell",
+			"command": "C:\\Program Files\\nodejs\\node.exe",
+			"args": [
+				"C:\\Users\\Swati Medhi\\AppData\\Roaming\\npm\\node_modules\\@railway\\cli\\bin\\railway.js",
+				"login",
+				"--browserless"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Capture Railway browserless login error",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"C:\\Program Files\\nodejs\\node.exe C:\\Users\\Swati Medhi\\AppData\\Roaming\\npm\\node_modules\\@railway\\cli\\bin\\railway.js login --browserless 1>railway-login.txt 2>&1"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Capture Railway CLI output",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\Swati Medhi\\AppData\\Roaming\\npm\\node_modules\\@railway\\cli\\bin\\railway.js\" login --browserless 1>railway-login.txt 2>&1"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Capture Railway CLI output short paths",
+			"type": "shell",
+			"command": "C:\\PROGRA~1\\nodejs\\node.exe",
+			"args": [
+				"C:\\Users\\SWATIM~1\\AppData\\Roaming\\npm\\node_modules\\@railway\\cli\\bin\\railway.js",
+				"login",
+				"--browserless"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Stage repository changes",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"add",
+				"."
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
 		}
 	]
 }

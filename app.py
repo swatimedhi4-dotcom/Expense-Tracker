@@ -50,6 +50,26 @@ def get_expense_summary(db, user_id):
     }
 
 
+def get_authenticated_user():
+    user_id = session.get("user_id")
+    if user_id is None:
+        return None
+
+    user = get_db().execute(
+        "SELECT id, name, email, created_at "
+        "FROM users WHERE id = ?",
+        (user_id,),
+    ).fetchone()
+
+    if user is None:
+        session.clear()
+        return None
+
+    session["user_id"] = user["id"]
+    session["user_name"] = user["name"]
+    return user
+
+
 # ------------------------------------------------------------------ #
 # Routes                                                              #
 # ------------------------------------------------------------------ #
@@ -61,6 +81,9 @@ def landing():
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
+    if get_authenticated_user() is not None:
+        return redirect(url_for("profile"))
+
     if request.method == "GET":
         return render_template("register.html", name="", email="", error=None)
 
@@ -126,6 +149,9 @@ def register():
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
+    if get_authenticated_user() is not None:
+        return redirect(url_for("profile"))
+
     if request.method == "GET":
         return render_template("login.html", email="", error=None)
 
@@ -167,21 +193,12 @@ def logout():
 
 @app.route("/profile")
 def profile():
-    user_id = session.get("user_id")
-    if user_id is None:
-        return redirect(url_for("login"))
-
-    db = get_db()
-    user = db.execute(
-        "SELECT id, name, email, created_at "
-        "FROM users WHERE id = ?",
-        (user_id,),
-    ).fetchone()
-
+    user = get_authenticated_user()
     if user is None:
-        session.clear()
         return redirect(url_for("login"))
 
+    user_id = user["id"]
+    db = get_db()
     summary = get_expense_summary(db, user_id)
 
     from_date = request.args.get("from_date", "").strip()
