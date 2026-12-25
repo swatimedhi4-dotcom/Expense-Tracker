@@ -50,3 +50,14 @@ document.addEventListener("keydown", (event) => {
         closeVideoModal();
     }
 });
+
+document.querySelectorAll(".expense-delete-form").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+        const confirmed = window.confirm(
+            "Delete this expense? This action cannot be undone."
+        );
+        if (!confirmed) {
+            event.preventDefault();
+        }
+    });
+});

@@ -622,9 +622,39 @@ def edit_expense(id):
     return redirect(url_for("profile"))
 
 
-@app.route("/expenses/<int:id>/delete")
+@app.route("/expenses/<int:id>/delete", methods=["POST"])
 def delete_expense(id):
-    return "Delete expense — coming in Step 9"
+    user_id = session.get("user_id")
+    if user_id is None:
+        return redirect(url_for("login"))
+
+    db = get_db()
+    user = db.execute(
+        "SELECT id FROM users WHERE id = ?",
+        (user_id,),
+    ).fetchone()
+    if user is None:
+        session.clear()
+        return redirect(url_for("login"))
+
+    expense = db.execute(
+        "SELECT id FROM expenses WHERE id = ? AND user_id = ?",
+        (id, user_id),
+    ).fetchone()
+    if expense is None:
+        return "Expense not found", 404
+
+    try:
+        db.execute(
+            "DELETE FROM expenses WHERE id = ? AND user_id = ?",
+            (id, user_id),
+        )
+        db.commit()
+    except sqlite3.Error:
+        db.rollback()
+        return "The expense could not be deleted.", 500
+
+    return redirect(url_for("profile"))
 
 
 if __name__ == "__main__":

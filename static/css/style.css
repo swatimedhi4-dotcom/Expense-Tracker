@@ -1196,6 +1196,33 @@ section[id] {
     text-decoration: underline;
 }
 
+.expense-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.expense-delete-form {
+    display: inline;
+    margin: 0;
+}
+
+.expense-delete-link {
+    border: 0;
+    padding: 0;
+    background: none;
+    color: var(--danger);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.expense-delete-link:hover,
+.expense-delete-link:focus-visible {
+    text-decoration: underline;
+}
+
 .expense-amount {
     color: var(--ink) !important;
     font-weight: 600;
