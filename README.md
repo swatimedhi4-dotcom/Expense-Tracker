@@ -2,8 +2,7 @@
 
 A simple and intuitive expense tracking web application built to help users manage their finances, monitor spending and develop better financial habits.
 
-🌐 **Live Demo:** https://expense-tracker-production-53643863.up.railway.app
-
+🌐 **Live Demo:** https://expense-tracker-production-53643863.up.railway.app/
 ## Features
 - User authentication and profile management
 - Add, edit and delete expenses
